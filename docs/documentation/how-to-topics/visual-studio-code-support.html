@@ -125,7 +125,11 @@
 <p>OpenSilver comes with a Visual Studio Code extension and a dotnet CLI library of templates that provide support for OpenSilver projects.
 The OpenSilver extension simplifies working with XAML files within Visual Studio Code, while the OpenSilver Templates NuGet package allows you to create new OpenSilver projects and items from within Visual Studio Code.</p>
 <h2 id="prerequisites">Prerequisites</h2>
-<p>We highly recommend using the <a href="https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit">C# Dev Kit</a> for an enhanced development experience in Visual Studio Code.</p>
+<ul>
+<li>The <a href="https://dotnet.microsoft.com/download">.NET SDK</a>.</li>
+<li>A Chromium-based browser (Microsoft Edge, Google Chrome, Chromium or Brave) to run and debug applications.</li>
+<li>We recommend installing the <a href="https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp">C# extension</a> for C# IntelliSense. The <a href="https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit">C# Dev Kit</a> is optional: it adds tools such as the Solution Explorer and the Test Explorer, but it is not required to run or debug OpenSilver applications.</li>
+</ul>
 <h2 id="opensilver-dotnet-cli-templates">OpenSilver dotnet CLI templates</h2>
 <p>OpenSilver supports two ways to create a new project starting from a template.
 The first is the classic VSIX that installs a few ready-to-use templates in Visual Studio.
@@ -156,32 +160,41 @@ The templates will also take care of restoring the necessary NuGet packages from
 <p>For more information about the command-line switches, you can run the following command:</p>
 <pre><code>dotnet new opensilverapp --help
 </code></pre>
-<h3 id="running-the-project">Running the project</h3>
-<p>After creating your project, you can run it and debug in VS Code.
-The extension relies on the <a href="https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit">C# Dev Kit</a> provided by Microsoft.</p>
-<p>You will also need the <strong>.NET SDK and the Blazor WASM workload</strong> (the extension will try to install these if they are not already installed).</p>
-<p>A common scenario after the prerequisites are installed includes:</p>
+<h3 id="running-and-debugging-the-project">Running and debugging the project</h3>
+<p>The <a href="#the-visual-studio-code-extension">OpenSilver extension</a> (version 3.4.2 or later) runs and debugs OpenSilver applications in the browser.</p>
+<p>Applications created with the extension already contain a Run/Debug configuration:</p>
 <ol>
-<li>Go to the debug panel.</li>
-<li>Click the run button.</li>
-<li>VS Code will ask which debug adapter to use; select C#.</li>
-<li>The build will start, and you should see a browser opening.</li>
+<li>Open the <strong>Run and Debug</strong> view (<strong>Ctrl+Shift+D</strong>).</li>
+<li>Select the <strong>OpenSilver</strong> configuration.</li>
+<li>Press <strong>F5</strong> (<strong>Run &gt; Start Debugging</strong>). To run without the debugger, press <strong>Ctrl+F5</strong>.</li>
 </ol>
-<h3 id="running-without-the-c-dev-kit">Running without the C# Dev Kit</h3>
-<p>Although the C# Dev Kit is recommended, you can run the project without it.
-When you open your project, you might see a notification suggesting adding the required assets to build and debug. Click &quot;Yes&quot;.</p>
-<p><img src="/images/how-to-topics/VSCodeMissingAssets.png" alt="VS Code Missing Assets Notification"></p>
+<p>The extension builds the solution and starts the development server, waits until it is listening, and opens the application in the browser with the C# debugger attached.
+Breakpoints in C# and Visual Basic files are supported.
+Stopping the debugger also stops the development server.</p>
+<p>For solutions created in another way (for example, with <code>dotnet new</code> or in Visual Studio), no setup is needed:</p>
+<ul>
+<li>Press <strong>F5</strong> and select <strong>OpenSilver</strong> when VS Code asks you to choose a debugger, or</li>
+<li>Select <strong>OpenSilver: MyProject.Browser</strong> from the automatic debug configurations in the Run and Debug view.</li>
+</ul>
+<p>To make F5 start the application directly, run the <strong>OpenSilver: Add Run/Debug Configuration</strong> command.
+It adds the following configuration to <code>.vscode/launch.json</code>:</p>
+<pre><code class="lang-json">{
+    &quot;name&quot;: &quot;OpenSilver&quot;,
+    &quot;type&quot;: &quot;opensilver&quot;,
+    &quot;request&quot;: &quot;launch&quot;
+}
+</code></pre>
+<p>Everything else is computed when debugging starts. You can add these optional properties:</p>
+<ul>
+<li><code>project</code>: the Browser project file, relative to the workspace folder. By default, the Browser project of the solution is used.</li>
+<li><code>launchProfile</code>: the profile in <code>Properties/launchSettings.json</code>. By default, the <code>http</code> profile is used.</li>
+<li><code>browserPath</code>: the browser executable.</li>
+</ul>
+<p>An installed browser is detected automatically. To use a specific browser for all projects, set <code>Userware.vscode-opensilver.browserPath</code> in the VS Code settings.</p>
 <blockquote>
-<p><strong>Note:</strong> If this notification doesn't appear, delete all files under the <code>.vscode</code> folder, then close and re-open VS Code.</p>
+<p><strong>Note:</strong> Use the <strong>OpenSilver</strong> configuration rather than the <strong>C#</strong> debugger of the C# Dev Kit. Current versions of the C# Dev Kit fail to start standalone Blazor WebAssembly applications with the error &quot;runtimeconfig.json did not specify a framework&quot; (<a href="https://github.com/microsoft/vscode-dotnettools/issues/3464">microsoft/vscode-dotnettools#3464</a>).</p>
 </blockquote>
-<p>After clicking Yes, some options appear. Select the project with the &quot;.Browser&quot; suffix.</p>
-<p><img src="/images/how-to-topics/VSCodeSelectProject.png" alt="VS Code Select Project to Launch"></p>
-<p>Now the debugging and running menu command works.</p>
-<p><img src="/images/how-to-topics/VSCodeRunMenu.png" alt="VS Code Run Menu"></p>
-<p>If you need to re-launch the app, make sure to stop the debugger first, otherwise it will complain with &quot;Unable to connect to the remote server&quot;.</p>
-<p><img src="/images/how-to-topics/VSCodeStopDebugging.png" alt="VS Code Stop Debugging Button"></p>
-<p>Depending on your specific configuration and environment, more steps may be necessary.
-If you need help, you can contact us at: <a href="https://opensilver.net/contact.aspx">https://opensilver.net/contact.aspx</a>.</p>
+<p>If you need help, you can contact us at: <a href="https://opensilver.net/contact.aspx">https://opensilver.net/contact.aspx</a>.</p>
 <h2 id="the-visual-studio-code-extension">The Visual Studio Code extension</h2>
 <p>The extension for VS Code can be downloaded from: <a href="https://opensilver.net/download">https://opensilver.net/download</a>.</p>
 <p>The Visual Studio Code extension is designed to enhance productivity by simplifying the creation and coding of OpenSilver projects within Visual Studio Code.
@@ -210,6 +223,7 @@ These commands are grouped under the <strong>OpenSilver</strong> category and ca
 <li>opensilver.compileSolution: &quot;Compile the Application&quot;</li>
 <li>opensilver.showXamlDesigner: &quot;Show the Xaml Designer&quot;</li>
 <li>opensilver.formatXaml: &quot;Format the XAML file&quot;</li>
+<li>opensilver.addLaunchConfiguration: &quot;Add Run/Debug Configuration&quot;</li>
 </ul>
 </li>
 </ul>
@@ -222,7 +236,7 @@ When you open a new instance of Visual Studio Code, you'll notice a new button l
 Clicking this button opens the command palette, where you can choose from different templates.</p>
 <p><img src="/images/how-to-topics/VSCodeHomepage.png" alt="VS Code Homepage with OpenSilver buttons" title="Ability to open or create an OpenSilver application from the homepage"></p>
 <p>After selecting a project template, you'll be prompted to enter a solution name and location.
-A new solution, compatible with Visual Studio and the C# Dev Toolkit, will then be created.</p>
+A new solution, compatible with both Visual Studio and Visual Studio Code, will then be created, together with a Run/Debug configuration for <a href="#running-and-debugging-the-project">launching it in the browser</a>.</p>
 <h4 id="if-the-create-opensilver-application-button-doesnt-appear">If the &quot;Create OpenSilver Application&quot; button doesn't appear</h4>
 <p>The button is shown in the Explorer panel only when no folder is open in the current window.
 To close the current folder, use <strong>File &gt; Close Folder</strong>.</p>

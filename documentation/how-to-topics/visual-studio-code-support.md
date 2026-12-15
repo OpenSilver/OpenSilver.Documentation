@@ -5,7 +5,9 @@ The OpenSilver extension simplifies working with XAML files within Visual Studio
 
 ## Prerequisites
 
-We highly recommend using the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) for an enhanced development experience in Visual Studio Code.
+- The [.NET SDK](https://dotnet.microsoft.com/download).
+- A Chromium-based browser (Microsoft Edge, Google Chrome, Chromium or Brave) to run and debug applications.
+- We recommend installing the [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) for C# IntelliSense. The [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) is optional: it adds tools such as the Solution Explorer and the Test Explorer, but it is not required to run or debug OpenSilver applications.
 
 ## OpenSilver dotnet CLI templates
 
@@ -60,42 +62,46 @@ For more information about the command-line switches, you can run the following 
 dotnet new opensilverapp --help
 ```
 
-### Running the project
+### Running and debugging the project
 
-After creating your project, you can run it and debug in VS Code.
-The extension relies on the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) provided by Microsoft.
+The [OpenSilver extension](#the-visual-studio-code-extension) (version 3.4.2 or later) runs and debugs OpenSilver applications in the browser.
 
-You will also need the **.NET SDK and the Blazor WASM workload** (the extension will try to install these if they are not already installed).
+Applications created with the extension already contain a Run/Debug configuration:
 
-A common scenario after the prerequisites are installed includes:
+1. Open the **Run and Debug** view (**Ctrl+Shift+D**).
+2. Select the **OpenSilver** configuration.
+3. Press **F5** (**Run > Start Debugging**). To run without the debugger, press **Ctrl+F5**.
 
-1. Go to the debug panel.
-2. Click the run button.
-3. VS Code will ask which debug adapter to use; select C#.
-4. The build will start, and you should see a browser opening.
+The extension builds the solution and starts the development server, waits until it is listening, and opens the application in the browser with the C# debugger attached.
+Breakpoints in C# and Visual Basic files are supported.
+Stopping the debugger also stops the development server.
 
-### Running without the C# Dev Kit
+For solutions created in another way (for example, with `dotnet new` or in Visual Studio), no setup is needed:
 
-Although the C# Dev Kit is recommended, you can run the project without it.
-When you open your project, you might see a notification suggesting adding the required assets to build and debug. Click "Yes".
+- Press **F5** and select **OpenSilver** when VS Code asks you to choose a debugger, or
+- Select **OpenSilver: MyProject.Browser** from the automatic debug configurations in the Run and Debug view.
 
-![VS Code Missing Assets Notification](/images/how-to-topics/VSCodeMissingAssets.png)
+To make F5 start the application directly, run the **OpenSilver: Add Run/Debug Configuration** command.
+It adds the following configuration to `.vscode/launch.json`:
 
-> **Note:** If this notification doesn't appear, delete all files under the `.vscode` folder, then close and re-open VS Code.
+```json
+{
+    "name": "OpenSilver",
+    "type": "opensilver",
+    "request": "launch"
+}
+```
 
-After clicking Yes, some options appear. Select the project with the ".Browser" suffix.
+Everything else is computed when debugging starts. You can add these optional properties:
 
-![VS Code Select Project to Launch](/images/how-to-topics/VSCodeSelectProject.png)
+- `project`: the Browser project file, relative to the workspace folder. By default, the Browser project of the solution is used.
+- `launchProfile`: the profile in `Properties/launchSettings.json`. By default, the `http` profile is used.
+- `browserPath`: the browser executable.
 
-Now the debugging and running menu command works.
+An installed browser is detected automatically. To use a specific browser for all projects, set `Userware.vscode-opensilver.browserPath` in the VS Code settings.
 
-![VS Code Run Menu](/images/how-to-topics/VSCodeRunMenu.png)
+> **Note:** Use the **OpenSilver** configuration rather than the **C#** debugger of the C# Dev Kit. Current versions of the C# Dev Kit fail to start standalone Blazor WebAssembly applications with the error "runtimeconfig.json did not specify a framework" ([microsoft/vscode-dotnettools#3464](https://github.com/microsoft/vscode-dotnettools/issues/3464)).
 
-If you need to re-launch the app, make sure to stop the debugger first, otherwise it will complain with "Unable to connect to the remote server".
-
-![VS Code Stop Debugging Button](/images/how-to-topics/VSCodeStopDebugging.png)
-
-Depending on your specific configuration and environment, more steps may be necessary.
 If you need help, you can contact us at: [https://opensilver.net/contact.aspx](https://opensilver.net/contact.aspx).
 
 ## The Visual Studio Code extension
@@ -128,6 +134,7 @@ The available commands are:
   - opensilver.compileSolution: "Compile the Application"
   - opensilver.showXamlDesigner: "Show the Xaml Designer"
   - opensilver.formatXaml: "Format the XAML file"
+  - opensilver.addLaunchConfiguration: "Add Run/Debug Configuration"
 
 ### XAML UI Designer
 
@@ -144,7 +151,7 @@ Clicking this button opens the command palette, where you can choose from differ
 ![VS Code Homepage with OpenSilver buttons](/images/how-to-topics/VSCodeHomepage.png "Ability to open or create an OpenSilver application from the homepage")
 
 After selecting a project template, you'll be prompted to enter a solution name and location.
-A new solution, compatible with Visual Studio and the C# Dev Toolkit, will then be created.
+A new solution, compatible with both Visual Studio and Visual Studio Code, will then be created, together with a Run/Debug configuration for [launching it in the browser](#running-and-debugging-the-project).
 
 #### If the "Create OpenSilver Application" button doesn't appear
 

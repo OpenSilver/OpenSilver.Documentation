@@ -39,33 +39,12 @@ You can also run the OpenSilver application using Visual Studio Code. Follow the
 
 1. Download and install Visual Studio Code from [here](https://code.visualstudio.com/download).
 
-2. Install the following extensions in Visual Studio Code:
+2. Install the [OpenSilver extension](https://marketplace.visualstudio.com/items?itemName=userware.vscode-opensilver) (version 3.4.2 or later). We also recommend the [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) for C# IntelliSense.
 
-* .NET Install Tool for Extension Authors
-* C#
-* Microsoft.AspNetCore.Razor.VSCode.BlazorWasmDebuggingExtension
+3. Install Google Chrome or Microsoft Edge: debugging requires a Chromium-based browser.
 
-3. Add a `launch.json` file in the `.vscode` folder at the root of the solution with the following content:
-```
-{
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Launch OpenSilver App",
-            "type": "blazorwasm",
-            "request": "launch",
-            "timeout": 60000,
-            "url": "http://localhost:55592",
-            "cwd": "${workspaceFolder}/OpenSilverForMac.Browser"
-        }
-    ]
-}
-```
+4. Open the solution folder in Visual Studio Code.
 
-Adjust the cwd path to match your solution and update the url if another URL is used in the Properties/launchSettings.json.
+5. Press **F5** and select **OpenSilver** when VS Code asks you to choose a debugger. The extension starts the development server and opens the application in the browser with the C# debugger attached.
 
-4. Run the OpenSilver app using the Visual Studio Code interface:
-![Run via VS Code](/images/how-to-topics/run-via-vs-code.png "Run via VS Code")
+For more details, see [Visual Studio Code support](/documentation/how-to-topics/visual-studio-code-support.html#running-and-debugging-the-project).
