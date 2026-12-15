@@ -140,9 +140,16 @@
 <img src="/images/3rd-party-libraries/telerik-set-package-source.png" alt="Manage NuGet Packages...">
 <p>Finally, select the newly-added feed and install the package:</p>
 <p><img src="https://github.com/OpenSilver/OpenSilver.Documentation/assets/13891601/7cd2e903-cf92-4534-8c0e-380d0f4248bf" alt="Manage NuGet Packages"></p>
-<ol start="4">
-<li>Add the license file to your project. The license file is the file named &quot;OpenSilver.Compatibility.TelerikUI.license.json&quot; which had been sent to you by Userware when you obtained the Trial or Perpetual license. This file should be added as an &quot;Embedded Resource&quot; into the OpenSilver project, as show in the screenshot below.</li>
+<ol start="3">
+<li>Add the license file to your project.</li>
 </ol>
+<p>The license file is named <code>OpenSilver.Compatibility.TelerikUI.license.json</code> and was sent to you by Userware when you obtained the Trial or Perpetual license.
+This file must be added as an <code>EmbeddedResource</code> to the root of the OpenSilver project, as shown in the screenshot below.</p>
+<p>Note that the file must not be renamed and that the compatibility pack assumes that the project's <code>RootNamespace</code> uses its default value, i.e., the assembly name. If that is not the case, the compatibility pack will not be able to locate the license file. To fix this, you need to explicitly define the logical name of the embedded resource in your <code>.csproj</code> file, like this:</p>
+<pre><code>&lt;EmbeddedResource Include=&quot;OpenSilver.Compatibility.TelerikUI.license.json&quot;&gt;
+  &lt;LogicalName&gt;$(AssemblyName).OpenSilver.Compatibility.TelerikUI.license.json&lt;/LogicalName&gt;
+&lt;/EmbeddedResource&gt;
+</code></pre>
 <p>Follow the red borders on the picture to check that everything is done correctly:</p>
 <p><img src="https://github.com/OpenSilver/OpenSilver.Documentation/assets/13891601/93193902-3bf9-463d-94c7-9f34ff2c20f4" alt="Example of Licensing"></p>
 <h3 id="where-can-i-find-examples-of-use-of-telerik-controls-in-opensilver">Where can I find examples of use of Telerik controls in OpenSilver?</h3>

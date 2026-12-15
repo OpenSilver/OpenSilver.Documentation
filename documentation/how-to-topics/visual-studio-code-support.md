@@ -141,10 +141,27 @@ The extension adds a new command button to the Explorer panel homepage.
 When you open a new instance of Visual Studio Code, you'll notice a new button labeled "Create OpenSilver Application".
 Clicking this button opens the command palette, where you can choose from different templates.
 
+![VS Code Homepage with OpenSilver buttons](/images/how-to-topics/VSCodeHomepage.png "Ability to open or create an OpenSilver application from the homepage")
+
 After selecting a project template, you'll be prompted to enter a solution name and location.
 A new solution, compatible with Visual Studio and the C# Dev Toolkit, will then be created.
 
-![VS Code Homepage with OpenSilver buttons](/images/how-to-topics/VSCodeHomepage.png "Ability to open or create an OpenSilver application from the homepage")
+#### If the "Create OpenSilver Application" button doesn't appear
+
+The button is shown in the Explorer panel only when no folder is open in the current window.
+To close the current folder, use **File > Close Folder**.
+
+You can also create a new application at any time from the command palette (**Ctrl+Shift+P**) with the **OpenSilver: Create a new OpenSilver Application** command.
+
+By default, an empty window (no folder open) is trusted. If empty windows open in [Restricted Mode](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) on your machine (the `security.workspace.trust.emptyWindow` setting is `false`), version 3.4.2 or earlier of the extension doesn't show the button. Update the extension to the latest version.
+
+#### Workspace Trust
+
+You can create new applications in [Restricted Mode](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust).
+To work with an existing OpenSilver solution (designer, adding pages, building and debugging), the folder must be trusted.
+Click **Restricted Mode** in the status bar (or **Manage** in the banner at the top of the window) to open the Workspace Trust page, then click **Trust**.
+
+![VS Code Workspace Trust page with the Trust button](/images/how-to-topics/VSCodeWorkspaceTrust.png "Click Trust to enable all features of the OpenSilver extension")
 
 ## What should I do if I have additional questions?
 
